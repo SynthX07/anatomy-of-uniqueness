@@ -45,6 +45,73 @@ createCatalog({
   counterEl: document.getElementById('visible-count'),
 });
 
+/* ── Индикатор прогресса чтения ──────────────────────────────── */
+const progressBar = document.querySelector('.scroll-progress');
+if (progressBar) {
+  let ticking = false;
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const value = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    progressBar.style.transform = `scaleX(${value})`;
+    ticking = false;
+  };
+  const scheduleProgress = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(updateProgress);
+  };
+  window.addEventListener('scroll', scheduleProgress, { passive: true });
+  window.addEventListener('resize', scheduleProgress);
+  updateProgress();
+}
+
+/* ── Editorial motion: раскрытие при скролле ─────────────────── */
+function initEditorialMotion() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  document.documentElement.classList.add('motion-ready');
+
+  const viewportHeight = window.innerHeight;
+  const isMobile = window.matchMedia('(max-width: 640px)').matches;
+  const targets = [...document.querySelectorAll('.card, .principles__item, .section-rule')];
+
+  const markVisible = (node) => {
+    node.classList.remove('reveal-pending');
+    node.classList.add('is-visible');
+    if (node.classList.contains('section-rule')) node.classList.add('is-drawn');
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        markVisible(entry.target);
+        observer.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.05, rootMargin: '0px 0px -30px 0px' },
+  );
+
+  targets.forEach((node, i) => {
+    const rect = node.getBoundingClientRect();
+    if (rect.top < viewportHeight && rect.bottom > 0) {
+      markVisible(node);
+      return;
+    }
+    if (node.classList.contains('section-rule')) {
+      observer.observe(node);
+      return;
+    }
+    node.classList.add('reveal-pending');
+    if (node.classList.contains('card') && !isMobile) {
+      node.style.transitionDelay = `${(i % 3) * 70}ms`;
+    }
+    observer.observe(node);
+  });
+}
+initEditorialMotion();
+
 /* Возврат к фильтрам — только на мобильном, после двух экранов прокрутки */
 const toFilters = document.querySelector('.to-filters');
 if (toFilters) {

@@ -47,14 +47,14 @@ export function createCatalog({ looks, gridEl, filtersEl, statusEl, counterEl })
     styleRow.append(
       pill('Все', looks.filter((l) => matches(l, { style: 'all' })).length, state.style === 'all', () => {
         state.style = 'all';
-        update();
+        update({ animate: true });
       }),
     );
     for (const s of STYLES) {
       styleRow.append(
         pill(s.label, looks.filter((l) => matches(l, { style: s.key })).length, state.style === s.key, () => {
           state.style = s.key;
-          update();
+          update({ animate: true });
         }),
       );
     }
@@ -67,14 +67,14 @@ export function createCatalog({ looks, gridEl, filtersEl, statusEl, counterEl })
     typeRow.append(
       pill('Все', looks.filter((l) => matches(l, { type: 'all' })).length, state.type === 'all', () => {
         state.type = 'all';
-        update();
+        update({ animate: true });
       }),
     );
     for (const t of TYPES) {
       typeRow.append(
         pill(t.label, looks.filter((l) => matches(l, { type: t.key })).length, state.type === t.key, () => {
           state.type = t.key;
-          update();
+          update({ animate: true });
         }),
       );
     }
@@ -116,7 +116,7 @@ export function createCatalog({ looks, gridEl, filtersEl, statusEl, counterEl })
     reset.addEventListener('click', () => {
       state.style = 'all';
       state.type = 'all';
-      update();
+      update({ animate: true });
     });
     return el('div', { class: 'grid__empty' }, [
       el('p', { class: 'grid__empty-title', text: 'Ничего не найдено' }),
@@ -128,7 +128,7 @@ export function createCatalog({ looks, gridEl, filtersEl, statusEl, counterEl })
     ]);
   }
 
-  function update() {
+  function update({ animate = false } = {}) {
     renderFilters();
 
     const visible = looks.filter((l) => matches(l));
@@ -136,6 +136,12 @@ export function createCatalog({ looks, gridEl, filtersEl, statusEl, counterEl })
       gridEl.replaceChildren(emptyState());
     } else {
       gridEl.replaceChildren(...visible.map(card));
+      if (animate) {
+        gridEl.querySelectorAll('.card').forEach((node, i) => {
+          node.style.setProperty('--i', String(Math.min(i, 5)));
+          node.classList.add('card-enter');
+        });
+      }
     }
 
     counterEl.textContent = String(visible.length);
