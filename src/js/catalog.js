@@ -100,7 +100,7 @@ export function createCatalog({ looks, gridEl, filtersEl, statusEl, counterEl })
         el('span', { class: 'card__plus', 'aria-hidden': 'true', text: '+' }),
       ]),
       el('div', { class: 'card__meta' }, [
-        el('span', { class: 'idx', text: `${pad2(look.index)} / 12` }),
+        el('span', { class: 'idx', text: `${pad2(look.index)} / ${looks.length}` }),
         el('span', { text: TYPE_TAG[look.prosthesisType] }),
       ]),
       el('h3', { class: 'card__title', text: `«${look.title}»` }),

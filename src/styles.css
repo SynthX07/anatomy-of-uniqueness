@@ -9,7 +9,6 @@
    ───────────────────────────────────────────────────────────── */
 :root {
   --paper: #ffffff;
-  --paper-2: #f8f8f8;
   --ink: #0a0a0a;
   --ink-soft: #2a2a2a;
   --ink-body: #3a3a3a;
@@ -21,7 +20,6 @@
   --section-y: clamp(64px, 9vw, 128px);
   --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-linear-hairline: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-fast: 220ms;
   --dur-base: 380ms;
   --dur-slow: 680ms;
@@ -61,12 +59,6 @@
 /* ─────────────────────────────────────────────────────────────
    Общие примитивы
    ───────────────────────────────────────────────────────────── */
-.page {
-  max-width: 1560px;
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
 section[id] {
   scroll-margin-top: 96px;
 }
@@ -730,7 +722,7 @@ body.modal-open {
   transition: transform 280ms var(--ease-editorial);
 }
 .modal__zoom.is-zoomed img {
-  transform: scale(1.85);
+  transform: scale(1.8);
 }
 .modal__zoom-hint {
   display: none;
@@ -1169,6 +1161,21 @@ body.modal-open {
   body.modal-open .to-filters {
     display: none !important;
   }
+
+  /* палитра в мобильной модалке: аккуратный стек */
+  .modal__palette {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .modal__palette-left {
+    width: 100%;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .modal__palette-swatches {
+    width: 100%;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1432,23 +1439,6 @@ body.modal-open {
   }
   .swatch:hover {
     transform: translateY(-2px);
-  }
-}
-
-/* Палитра в мобильной модалке: аккуратный стек */
-@media (max-width: 640px) {
-  .modal__palette {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .modal__palette-left {
-    width: 100%;
-    flex-wrap: wrap;
-    row-gap: 4px;
-  }
-  .modal__palette-swatches {
-    width: 100%;
   }
 }
 

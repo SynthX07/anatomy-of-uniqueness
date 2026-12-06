@@ -282,7 +282,13 @@ export function createModal({ looks, root }) {
   }
 
   function syncFromHash() {
-    const id = decodeURIComponent(location.hash.replace('#', ''));
+    let id;
+    try {
+      id = decodeURIComponent(location.hash.replace('#', ''));
+    } catch {
+      close({ restoreHash: false });
+      return;
+    }
     const found = looks.findIndex((look) => look.id === id);
     if (found >= 0) open(found);
     else close({ restoreHash: false });

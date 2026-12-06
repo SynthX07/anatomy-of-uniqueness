@@ -22,7 +22,6 @@ export const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
 export const pad2 = (n) => String(n).padStart(2, '0');
 
 export const TYPE_TAG = { arm: '[РУКА]', leg: '[НОГА]' };
-export const TYPE_LABEL = { arm: 'Рука', leg: 'Нога' };
 
 /** «Минимализм / Авангард — учёба, галерея, креативный офис» */
 export function styleLine(look) {
