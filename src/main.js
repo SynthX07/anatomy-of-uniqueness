@@ -15,9 +15,23 @@ for (const node of document.querySelectorAll('[data-text]')) {
 }
 
 for (const node of document.querySelectorAll('[data-about]')) {
-  const value = guide.about?.[node.dataset.about];
-  if (typeof value === 'string' && value.trim()) node.textContent = value;
-  else node.remove();
+  const key = node.dataset.about;
+  const value = guide.about?.[key];
+
+  if (key === 'team' && Array.isArray(value)) {
+    node.replaceChildren(
+      el('ul', { class: 'about__team-list' }, value.map((item) =>
+        el('li', {}, [
+          el('span', { class: 'about__team-role', text: item.role }),
+          ` — ${item.member}`,
+        ]),
+      )),
+    );
+  } else if (typeof value === 'string' && value.trim()) {
+    node.textContent = value;
+  } else {
+    node.remove();
+  }
 }
 
 /* ── 5 приёмов ───────────────────────────────────────────────── */
