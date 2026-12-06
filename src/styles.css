@@ -752,12 +752,27 @@ body.modal-open {
 .modal__palette {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-2);
+}
+.modal__palette-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 1;
+}
+.modal__palette-swatches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 .swatch {
   width: 26px;
@@ -1301,12 +1316,7 @@ body.modal-open {
   color: var(--ink-2);
   white-space: nowrap;
   pointer-events: none;
-}
-/* зарезервированная ширина — подпись не двигает свотчи при наведении */
-@media (min-width: 641px) {
-  .palette-readout {
-    min-width: 156px;
-  }
+  min-width: 0;
 }
 .swatch:focus-visible {
   transform: translateY(-2px);
@@ -1422,6 +1432,23 @@ body.modal-open {
   }
   .swatch:hover {
     transform: translateY(-2px);
+  }
+}
+
+/* Палитра в мобильной модалке: аккуратный стек */
+@media (max-width: 640px) {
+  .modal__palette {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .modal__palette-left {
+    width: 100%;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .modal__palette-swatches {
+    width: 100%;
   }
 }
 

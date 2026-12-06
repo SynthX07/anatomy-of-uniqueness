@@ -30,7 +30,9 @@ export function createModal({ looks, root }) {
 
   const paletteLabel = el('span', { class: 'modal__palette-label', text: 'Цветовое эхо' });
   const paletteReadout = el('span', { class: 'palette-readout', 'aria-live': 'polite' });
-  const palette = el('div', { class: 'modal__palette' }, [paletteLabel, paletteReadout]);
+  const paletteLeft = el('div', { class: 'modal__palette-left' }, [paletteLabel, paletteReadout]);
+  const swatchRow = el('div', { class: 'modal__palette-swatches' });
+  const palette = el('div', { class: 'modal__palette' }, [paletteLeft, swatchRow]);
 
   const prevBtn = el('button', { class: 'nav-btn', type: 'button', dataset: { nav: 'prev' }, text: '← Пред' });
   const nextBtn = el('button', { class: 'nav-btn', type: 'button', dataset: { nav: 'next' }, text: 'След →' });
@@ -188,7 +190,7 @@ export function createModal({ looks, root }) {
       btn.addEventListener('click', () => copyHex(hex));
       return btn;
     });
-    palette.replaceChildren(paletteLabel, paletteReadout, ...swatches);
+    swatchRow.replaceChildren(...swatches);
 
     clearTimeout(copyTimer);
     copyLocked = false;
