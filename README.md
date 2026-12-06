@@ -1,10 +1,9 @@
-```
 # Анатомия уникальности
 
 [![Deploy to GitHub Pages](https://github.com/SynthX07/anatomy-of-uniqueness/actions/workflows/deploy.yml/badge.svg)](https://github.com/SynthX07/anatomy-of-uniqueness/actions/workflows/deploy.yml)
-[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-0A0A0A?style=flat)](https://synthx07.github.io/anatomy-of-uniqueness/)
-[![Vite](https://img.shields.io/badge/Vite-0A0A0A?style=flat&logo=vite&logoColor=white)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-0A0A0A?style=flat&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-181818?style=flat-square)](https://synthx07.github.io/anatomy-of-uniqueness/)
+[![Vite](https://img.shields.io/badge/Vite-181818?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-181818?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
 Электронный иллюстрированный гид по стилю для людей с протезами конечностей.  
 **Открыть каталог:** [synthx07.github.io/anatomy-of-uniqueness](https://synthx07.github.io/anatomy-of-uniqueness/)
@@ -27,7 +26,7 @@
 
 ## Функциональность
 
-- **Двойная фильтрация без перезагрузки** — отбор образов по стилевому направлению и типу протеза (`Рука` / `Нога`) с актуальными счётчиками и обработкой пустых пересечений.
+- **Двойная фильтрация без перезагрузки** — отбор образов по стилевому направлению и типу протеза (`Рука` / `Нога`) с живыми счётчиками и обработкой пустых пересечений.
 - **Детальный просмотр (Split-screen Modal)** — полноразмерная иллюстрация без обрезки, палитра «цветового эха» в виде цветовых свотчей и прокручиваемый разбор образа.
 - **Прямые ссылки и навигация с клавиатуры** — синхронизация активного образа с URL hash (`#look-01` … `#look-12`), переключение стрелками `←` / `→` и закрытие по `Esc`.
 - **Полная автономность** — шрифты `Inter` и `JetBrains Mono` (OFL, полная кириллица) и оптимизированные иллюстрации `.webp` собраны локально внутри бандла без зависимости от сторонних CDN.
@@ -64,7 +63,6 @@ anatomy-of-uniqueness/
 ├── index.html
 ├── package.json
 └── vite.config.js
-
 ```
 
 ---
@@ -75,7 +73,7 @@ anatomy-of-uniqueness/
 
 ```bash
 # 1. Клонировать репозиторий
-git clone [https://github.com/SynthX07/anatomy-of-uniqueness.git](https://github.com/SynthX07/anatomy-of-uniqueness.git)
+git clone https://github.com/SynthX07/anatomy-of-uniqueness.git
 cd anatomy-of-uniqueness
 
 # 2. Установить зависимости
@@ -83,7 +81,6 @@ npm ci
 
 # 3. Запустить dev-сервер с горячей перезагрузкой
 npm run dev
-
 ```
 
 ### Сборка и локальный предпросмотр
@@ -94,7 +91,6 @@ npm run build
 
 # Проверить собранную версию локально (порт 4173)
 npm run preview
-
 ```
 
 После запуска `npm run preview` сайт будет доступен по адресу `http://localhost:4173/anatomy-of-uniqueness/`.
@@ -109,17 +105,9 @@ npm run preview
 
 ## Команда и правовая информация
 
-* **Авторы проекта:** Саурова А. К., Данилова В. В.
-* **Разработка веб-каталога:** [SynthX07](https://www.google.com/search?q=https://github.com/SynthX07)
+- **Авторы проекта:** Саурова А. К., Данилова В. В.
+- **Разработка веб-каталога:** [SynthX07](https://github.com/SynthX07)
 
 > **Дисклеймер:** гид носит стилистический и просветительский характер и не является медицинской рекомендацией. Вопросы подбора, подгонки и эксплуатации протеза, а также совместимости одежды с конкретной конструкцией решают лечащий врач и протезист.
 
 Иллюстрации являются авторскими материалами проекта. Цитирование и использование материалов допускается с указанием авторов и источника (ст. 1259, 1274 ГК РФ).
-
-```
-
-Два штриха, которые сделают страницу репозитория на GitHub ещё сильнее:
-1. **Добавь скриншот превью в шапку README.** Сохрани один чистый скриншот первого экрана сайта (`1440×900`, например тот самый `live-hero.png`) в папку `public/` или `.github/assets/preview.png` и вставь сразу под цитатой строку `![Превью сайта «Анатомия уникальности»](.github/assets/preview.png)` — репозитории с живой визуальной обложкой сверху сразу читаются на уровень выше[cite: 18].
-2. **Заполни правый сайдбар (About) на GitHub:** поставь галочку *Use your GitHub Pages website*, чтобы ссылка `[https://synthx07.github.io/anatomy-of-uniqueness/](https://synthx07.github.io/anatomy-of-uniqueness/)` висела прямо под описанием, и добавь 4–5 тегов (`inclusive-fashion`, `lookbook`, `vite`, `tailwindcss`, `editorial-design`).
-
-```
