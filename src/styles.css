@@ -109,6 +109,11 @@ section[id] {
   top: 8px;
 }
 
+/* Кнопка возврата к фильтрам — فقط на мобильном (включается в media query) */
+.to-filters {
+  display: none;
+}
+
 /* ─────────────────────────────────────────────────────────────
    Header
    ───────────────────────────────────────────────────────────── */
@@ -362,6 +367,12 @@ section[id] {
   border-bottom: 1px solid var(--rule-soft);
 }
 .filter-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-group__row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -1062,6 +1073,105 @@ body.modal-open {
   }
   .about__facts > div {
     grid-template-columns: 84px minmax(0, 1fr);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Точечные мобильные правки (≤640px), десктоп не затрагивают
+   ───────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* фильтры: подпись над полосой, полоса прокручивается по горизонтали */
+  .filters {
+    align-items: stretch;
+    gap: 14px;
+    scroll-margin-top: 150px;
+  }
+  .filter-group {
+    display: block;
+    width: 100%;
+  }
+  .filter-group__label {
+    display: block;
+    margin: 0 0 8px;
+  }
+  .filter-group__row {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 2px;
+    max-width: 100%;
+  }
+  .filter-group__row::-webkit-scrollbar {
+    display: none;
+  }
+  .pill {
+    flex: 0 0 auto;
+  }
+
+  /* hero: без вертикального сдвига, короткие подписи */
+  .hero__fig--b {
+    margin-top: 0;
+  }
+  .hero__cap-style {
+    display: none;
+  }
+  .hero__fig figcaption {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  /* приёмы и метаданные: один столбец */
+  .principles__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .principles__num,
+  .principles__name,
+  .principles__text {
+    grid-column: 1;
+    padding-top: 0;
+  }
+  .about__facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .about__facts dt {
+    padding-top: 0;
+  }
+
+  /* кнопка возврата к фильтрам */
+  .to-filters {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 70;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+  }
+  .to-filters:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+  .to-filters[hidden] {
+    display: none !important;
+  }
+  body.modal-open .to-filters {
+    display: none !important;
   }
 }
 

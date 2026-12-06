@@ -45,5 +45,22 @@ createCatalog({
   counterEl: document.getElementById('visible-count'),
 });
 
+/* Возврат к фильтрам — только на мобильном, после двух экранов прокрутки */
+const toFilters = document.querySelector('.to-filters');
+if (toFilters) {
+  const filters = document.getElementById('filters');
+  const updateToFilters = () => {
+    const isMobile = window.matchMedia('(max-width: 640px)').matches;
+    toFilters.hidden = !(isMobile && window.scrollY >= window.innerHeight * 2);
+  };
+  window.addEventListener('scroll', updateToFilters, { passive: true });
+  window.addEventListener('resize', updateToFilters);
+  toFilters.addEventListener('click', () => {
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    filters.scrollIntoView({ behavior, block: 'start' });
+  });
+  updateToFilters();
+}
+
 /* Открытие по прямой ссылке #look-03 */
 if (location.hash) modal.syncFromHash();

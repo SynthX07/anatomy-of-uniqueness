@@ -39,17 +39,19 @@ export function createCatalog({ looks, gridEl, filtersEl, statusEl, counterEl })
   function renderFilters() {
     filtersEl.replaceChildren();
 
+    const styleRow = el('div', { class: 'filter-group__row' });
     const styleGroup = el('div', { class: 'filter-group' }, [
       el('span', { class: 'filter-group__label', text: 'Стиль' }),
+      styleRow,
     ]);
-    styleGroup.append(
+    styleRow.append(
       pill('Все', looks.filter((l) => matches(l, { style: 'all' })).length, state.style === 'all', () => {
         state.style = 'all';
         update();
       }),
     );
     for (const s of STYLES) {
-      styleGroup.append(
+      styleRow.append(
         pill(s.label, looks.filter((l) => matches(l, { style: s.key })).length, state.style === s.key, () => {
           state.style = s.key;
           update();
@@ -57,17 +59,19 @@ export function createCatalog({ looks, gridEl, filtersEl, statusEl, counterEl })
       );
     }
 
+    const typeRow = el('div', { class: 'filter-group__row' });
     const typeGroup = el('div', { class: 'filter-group' }, [
       el('span', { class: 'filter-group__label', text: 'Протез' }),
+      typeRow,
     ]);
-    typeGroup.append(
+    typeRow.append(
       pill('Все', looks.filter((l) => matches(l, { type: 'all' })).length, state.type === 'all', () => {
         state.type = 'all';
         update();
       }),
     );
     for (const t of TYPES) {
-      typeGroup.append(
+      typeRow.append(
         pill(t.label, looks.filter((l) => matches(l, { type: t.key })).length, state.type === t.key, () => {
           state.type = t.key;
           update();
